@@ -1,6 +1,6 @@
 ci:
     autoupdate_schedule: monthly
-    skip: [uv-lock]
+    skip: [uv-lock]  # Workspace members are submodules unavailable in pre-commit.ci.
 
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
