@@ -1,17 +1,23 @@
+[build-system]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.8.2,<0.9" ]
+
 [project]
 name = "pytask-workspace"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pytask", "pytask-latex"]
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+]
+dependencies = [ "pytask", "pytask-latex" ]
 
-[build-system]
-requires = ["uv_build>=0.8.2,<0.9.0"]
-build-backend = "uv_build"
-
-[tool.uv.sources]
-pytask = { workspace = true }
-pytask-latex = { workspace = true }
-pytask-parallel = { workspace = true }
-
-[tool.uv.workspace]
-members = ["packages/*"]
+[tool.uv]
+sources.pytask = { workspace = true }
+sources.pytask-latex = { workspace = true }
+sources.pytask-parallel = { workspace = true }
+workspace.members = [ "packages/*" ]
